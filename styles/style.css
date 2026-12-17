@@ -6,12 +6,16 @@
 
 html {
   block-size: 100%;
+  background-color: #1b1919;
 }
 
 .page {
   inline-size: 1200px;
-  block-size: 100%;
-  margin: auto;
+  min-block-size: 100vh;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   color: #fff;
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
@@ -37,7 +41,110 @@ ol {
   list-style: none;
 }
 
-/* Кастомный скроллбар */
+.content {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 30px;
+  inline-size: 1140px;
+  block-size: 534px;
+}
+
+.result {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  inline-size: 711px;
+}
+
+.result__video-container {
+  position: relative;
+  inline-size: 711px;
+  block-size: 386px;
+  overflow: hidden;
+}
+
+.result__video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  inline-size: 711px;
+  block-size: 54px;
+}
+
+.content__details {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 26px;
+  inline-size: 399px;
+  block-size: 534px;
+}
+
+.content__list-container {
+  position: relative;
+  inline-size: 399px;
+  block-size: 298px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.content__list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 30px;
+  inline-size: 390px;
+}
+
+.content__list-item {
+  flex: none;
+  inline-size: 100%;
+}
+
+.content__video-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  inline-size: 100%;
+  min-block-size: 103px;
+}
+
+.content__video-card-thumbnail {
+  flex: none;
+  inline-size: 194px;
+  min-inline-size: 194px;
+  block-size: 103px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.content__video-card-description-container {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar {
+  scrollbar-color: #d9d9d9 rgb(217 217 217 / 10%);
+  scrollbar-width: thin;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
@@ -47,5 +154,5 @@ ol {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #D9D9D9;
+  background-color: #d9d9d9;
 }
