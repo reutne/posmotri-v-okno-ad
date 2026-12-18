@@ -347,7 +347,6 @@ ol {
   background-color: #545050;
 }
 
-/* Video cards */
 .content__list-container {
   display: flex;
   flex-direction: column;
@@ -389,4 +388,126 @@ ol {
 .content__card-link,
 .search-form__label:has(.search-form__checkbox) {
   cursor: pointer;
+}
+
+.result__video-container,
+.content__list-container {
+  isolation: isolate;
+}
+
+.preloader,
+.error {
+  z-index: 1;
+}
+
+@media (max-width: 1199px) {
+  .page {
+    inline-size: 100%;
+    padding: 40px 24px;
+  }
+
+  .content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+    inline-size: min(100%, 711px);
+    block-size: auto;
+  }
+
+  .result,
+  .content__details {
+    inline-size: 100%;
+  }
+
+  .result__video-container {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 711 / 386;
+  }
+
+  .search-form {
+    flex-wrap: wrap;
+    gap: 18px 24px;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .search-form__submit-button {
+    margin-inline-start: auto;
+  }
+
+  .content__details {
+    block-size: auto;
+  }
+
+  .title {
+    inline-size: 100%;
+    block-size: auto;
+    font-size: clamp(60px, 9vw, 75px);
+  }
+
+  .content__list-container {
+    inline-size: 100%;
+  }
+
+  .content__list {
+    inline-size: calc(100% - 4px);
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 32px 16px;
+  }
+
+  .content {
+    gap: 32px;
+  }
+
+  .search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .search-form__fieldset,
+  .search-form__label:has(.search-form__textfield),
+  .search-form__textfield {
+    inline-size: 100%;
+  }
+
+  .search-form__checkbox-list {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .search-form__submit-button {
+    inline-size: 100%;
+    margin: 0;
+  }
+
+  .title {
+    font-size: clamp(48px, 13vw, 75px);
+  }
+
+  .content__list-container {
+    block-size: min(45vh, 298px);
+  }
+
+  .content__list {
+    inline-size: calc(100% - 4px);
+  }
+
+  .content__video-card-thumbnail {
+    inline-size: 40%;
+    min-inline-size: 112px;
+  }
+
+  .content__video-card-title {
+    font-size: clamp(20px, 6vw, 28px);
+  }
+
+  .content__video-card-description {
+    -webkit-line-clamp: 3;
+  }
 }
